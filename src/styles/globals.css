@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --accent: #4f46e5;
+  --border: rgba(15, 23, 42, 0.1);
+  --glass: rgba(255, 255, 255, 0.8);
+  --card: #ffffff;
+}
+
+.dark {
+  --bg: #0b0f19;
+  --text: #f8fafc;
+  --muted: #9ca3af;
+  --accent: #818cf8;
+  --border: rgba(148, 163, 184, 0.22);
+  --glass: rgba(11, 15, 25, 0.7);
+  --card: #111827;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.bg-app-bg {
+  background: var(--bg);
+}
+
+.text-app-text {
+  color: var(--text);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-app-glass {
+  background: var(--glass);
+}
+
+.border-app-border {
+  border-color: var(--border);
+}
+
+.section-space {
+  padding-top: 84px;
+}
+
+.section-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-title {
+  margin-top: 0.9rem;
+  max-width: 52rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65rem;
+  padding: 0.62rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.28s ease, background-color 0.28s ease, border-color 0.28s ease,
+    color 0.28s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid transparent;
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: transparent;
+}
+
+.link-muted {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.link-muted:hover {
+  color: var(--accent);
+}
+
+.card-base {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card-base:hover {
+  transform: translateY(-8px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.project-card {
+  display: grid;
+  gap: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  padding: 1.4rem;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .project-card {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    padding: 1.7rem;
+  }
+}
+
+.project-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+}
+
+.project-mockup {
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  overflow: hidden;
+}
+
+.mockup-top {
+  display: flex;
+  gap: 0.3rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.7rem;
+}
+
+.mockup-top span {
+  height: 0.42rem;
+  width: 0.42rem;
+  border-radius: 999px;
+  background: var(--muted);
+  opacity: 0.7;
+}
+
+.mockup-screen {
+  display: grid;
+  place-items: center;
+  min-height: 210px;
+  background: linear-gradient(140deg, rgba(129, 140, 248, 0.18), rgba(99, 102, 241, 0.08));
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.mockup-image {
+  display: block;
+  width: 100%;
+  min-height: 210px;
+  object-fit: cover;
+}
+
+.skill-pill {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.34rem 0.7rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: transparent;
+}
+
+.metric-pill {
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.34rem 0.7rem;
+  font-size: 0.74rem;
+}
+
+.logo-mark {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.35rem;
+}
+
+.profile-photo,
+.profile-fallback {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 1.1rem;
+  border: 1px solid var(--border);
+}
+
+.profile-photo {
+  object-fit: cover;
+  background: var(--card);
+}
+
+.profile-fallback {
+  display: grid;
+  place-items: center;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: linear-gradient(140deg, rgba(129, 140, 248, 0.18), rgba(99, 102, 241, 0.08));
+}
